@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Favorite Betudiii ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Floating Elements Background -->
+        <div class="floating-bg" id="floating-bg"></div>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <!-- Home Section -->
+            <section id="home" class="view active">
+                <div class="glass-card welcome-card">
+                    <h1 class="bounce-in">Hey Guddu!</h1>
+                    <p class="subtitle">My favorite Chintukalies... how are you doing today?</p>
+                    <div class="avatar-container">
+                        <div class="pulse-ring"></div>
+                        <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Guddu&backgroundColor=ffdfbf" alt="Guddu" id="guddu-avatar">
+                    </div>
+                    <div class="daily-message">
+                        <p id="dynamic-quote">"You're a beautiful, cool, and chill girl. Don't let anything dim your sparkle!"</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vent Section (Shadow Eater) -->
+            <section id="vent" class="view">
+                <div class="glass-card vent-card">
+                    <h2>Release the Tension</h2>
+                    <p>Type out those fights, anger, or worries. Let's break them into pieces.</p>
+                    <textarea id="stress-input" placeholder="What's bothering you, Betu? Write it all out..."></textarea>
+                    <button id="eat-stress-btn" class="primary-btn">Hit it </button>
+                    <div id="shatter-container"></div>
+                </div>
+            </section>
+
+            <!-- Crack Overlay -->
+            <div id="crack-overlay"></div>
+
+            <!-- Cheer Section (Shayari & Games) -->
+            <section id="cheer" class="view">
+                <div class="glass-card cheer-card">
+                    <h2>For a Smile ✨</h2>
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="shayari">Shayari</button>
+                        <button class="tab-btn" data-tab="music">Vibe</button>
+                        <button class="tab-btn" data-tab="pop">Pop It</button>
+                    </div>
+                    
+                    <!-- Shayari Tab -->
+                    <div class="tab-content active" id="shayari-tab">
+                        <div class="shayari-box">
+                            <p id="shayari-text">Click the heart to see magic...</p>
+                        </div>
+                        <button id="next-shayari" class="icon-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+
+                    <!-- Music Tab -->
+                    <div class="tab-content" id="music-tab">
+                        <div class="music-player">
+                            <div class="song-info">
+                                <h3>Thodi Si Daaru</h3>
+                                <p>AP Dhillon</p>
+                            </div>
+                            <div class="visualizer">
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                            </div>
+                            <button id="play-vibe" class="play-btn"><i class="fas fa-play"></i></button>
+                            <audio id="vibe-audio" src="Thodi Si Daaru (Official Music Video)  AP Dhillon  Shreya Ghoshal  Tara Sutaria.mp3"></audio>
+                        </div>
+                    </div>
+
+                    <!-- Pop It Tab -->
+                    <div class="tab-content" id="pop-tab">
+                        <div class="game-container" id="bubble-game">
+                            <p class="game-hint">Pop the bubbles fast! 🫧</p>
+                            <div id="game-canvas"></div>
+                            <div class="score-board">Pops: <span id="pop-count">0</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Navigation Bar -->
+        <nav id="bottom-nav">
+            <button class="nav-btn active" data-view="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn" data-view="vent">
+                <i class="fas fa-bolt"></i>
+                <span>Release</span>
+            </button>
+            <button class="nav-btn" data-view="cheer">
+                <i class="fas fa-heart"></i>
+                <span>Cheer</span>
+            </button>
+        </nav>
+
+        <!-- Overlay for interactions -->
+        <div id="interaction-overlay"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

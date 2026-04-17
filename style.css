@@ -1,0 +1,420 @@
+:root {
+    --primary: #FF6B6B;
+    --secondary: #FFD93D;
+    --accent: #6BCB77;
+    --text: #4D4D4D;
+    --glass: rgba(30, 30, 30, 0.7);
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    --grad: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    --crack: rgba(255, 255, 255, 0.6);
+}
+
+body.shake {
+    animation: shake 0.3s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--grad);
+    color: #FFFFFF;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#app-container {
+    width: 100%;
+    max-width: 450px;
+    height: 100%;
+    position: relative;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Background floating elements */
+.floating-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.bg-icon {
+    position: absolute;
+    opacity: 0.1;
+    animation: float 20s infinite linear;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-100px) rotate(360deg); }
+}
+
+/* Glass Cards */
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: var(--shadow);
+    padding: 25px;
+    margin: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+/* Views Management */
+.view {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    height: calc(100% - 80px);
+    padding-bottom: 20px;
+}
+
+.view.active {
+    display: flex;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Home Section */
+.welcome-card h1 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--primary);
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 25px;
+}
+
+.avatar-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 25px;
+}
+
+#guddu-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.pulse-ring {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.2); opacity: 0; }
+}
+
+.daily-message {
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #666;
+}
+
+/* Vent Section */
+.vent-card textarea {
+    width: 100%;
+    height: 150px;
+    background: rgba(255, 255, 255, 0.5);
+    border: none;
+    border-radius: 20px;
+    padding: 15px;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: none;
+    margin: 20px 0;
+    outline: none;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Buttons */
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+    transition: transform 0.2s, background 0.3s;
+}
+
+.primary-btn:active {
+    transform: scale(0.95);
+}
+
+/* Bottom Nav */
+#bottom-nav {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    height: 70px;
+    background: rgba(30, 30, 30, 0.85);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #BBB;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.7rem;
+    transition: all 0.3s;
+    flex: 1;
+}
+
+.nav-btn i {
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+}
+
+.nav-btn.active {
+    color: var(--primary);
+    transform: translateY(-5px);
+}
+
+/* Study Section - Timer */
+.timer-display {
+    padding: 30px 0;
+}
+
+#timer-text {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 4rem;
+    color: var(--primary);
+    display: block;
+}
+
+.ramen-bowl {
+    font-size: 3rem;
+    color: var(--secondary);
+    position: relative;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.steam {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.steam span {
+    display: inline-block;
+    width: 3px;
+    height: 10px;
+    background: rgba(188, 188, 188, 0.5);
+    margin: 0 2px;
+    border-radius: 10px;
+    animation: steam 2s infinite ease-in-out;
+}
+
+@keyframes steam {
+    0% { transform: translateY(0) scaleX(1); opacity: 0; }
+    50% { transform: translateY(-10px) scaleX(1.5); opacity: 0.8; }
+    100% { transform: translateY(-20px) scaleX(1); opacity: 0; }
+}
+
+/* Shayari Section */
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.tab-btn {
+    background: rgba(255,255,255,0.5);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 15px;
+    font-family: 'Fredoka', sans-serif;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    background: var(--primary);
+    color: white;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.shayari-box {
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 20px;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.play-btn, .icon-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #FF8E8E);
+    color: white;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+    margin: 10px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.play-btn:active, .icon-btn:active {
+    transform: scale(0.9) rotate(5deg);
+}
+
+.play-btn i {
+    transition: transform 0.3s;
+}
+
+/* Shatter Animation */
+.fragment {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 100;
+}
+
+#shatter-container {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    margin-top: 10px;
+}
+
+/* Crack Overlay */
+#crack-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 2s ease-out;
+}
+
+.crack-line {
+    position: absolute;
+    background: var(--crack);
+    height: 2px;
+    transform-origin: left center;
+}
+
+/* Bubble Game */
+.game-container {
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+    background: rgba(255,255,255,0.3);
+    border-radius: 20px;
+}
+
+#game-canvas {
+    height: 100%;
+}
+
+.bubble {
+    position: absolute;
+    cursor: pointer;
+    transition: transform 0.1s;
+    z-index: 500;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1));
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.bubble:active {
+    transform: scale(0.8);
+}
+
+.score-board {
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+    font-family: 'Fredoka', sans-serif;
+    color: var(--primary);
+}
+
+.game-hint {
+    font-size: 0.8rem;
+    opacity: 0.6;
+    margin-bottom: 10px;
+}
